@@ -1,0 +1,7 @@
+COLUMN TABLE my_salesorder_Customer (
+  ID INTEGER NOT NULL,
+  Name NVARCHAR(5000),
+  Email NVARCHAR(5000),
+  Phone NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)

@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "MY_SALESORDER_ADDRESS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "my.salesorder-Address.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "CUSTOMERID",
+          "STREET",
+          "CITY",
+          "STATE",
+          "ZIPCODE"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "CUSTOMERID": "CustomerID",
+        "STREET": "Street",
+        "CITY": "City",
+        "STATE": "State",
+        "ZIPCODE": "ZipCode"
+      }
+    }
+  ]
+}

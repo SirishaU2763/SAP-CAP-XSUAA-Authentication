@@ -1,0 +1,7 @@
+COLUMN TABLE my_salesorder_SalesOrder (
+  ID INTEGER NOT NULL,
+  Customer NVARCHAR(5000),
+  Amount DECIMAL(10, 2),
+  Status NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)

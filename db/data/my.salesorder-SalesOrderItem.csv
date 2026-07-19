@@ -1,0 +1,7 @@
+ID,SalesOrderID,Product,Quantity,Price
+1,1,Laptop,1,1500.50
+2,2,Mobile Phone,2,1375.00
+3,3,Keyboard,3,120.25
+4,3,Mouse,2,50.00
+5,4,Monitor,2,2100.00
+6,5,USB Drive,5,130.05

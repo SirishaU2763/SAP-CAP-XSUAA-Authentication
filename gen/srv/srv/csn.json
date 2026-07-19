@@ -1,0 +1,281 @@
+{
+  "namespace": "my.salesorder",
+  "definitions": {
+    "my.salesorder.SalesOrder": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Customer": {
+          "type": "cds.String"
+        },
+        "Amount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "Status": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "my.salesorder.SalesOrderItem": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "SalesOrderID": {
+          "type": "cds.Integer"
+        },
+        "Product": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Price": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        }
+      }
+    },
+    "my.salesorder.Customer": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "Email": {
+          "type": "cds.String"
+        },
+        "Phone": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "my.salesorder.Address": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "CustomerID": {
+          "type": "cds.Integer"
+        },
+        "Street": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "State": {
+          "type": "cds.String"
+        },
+        "ZipCode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "SalesOrderService": {
+      "@source": "srv/order-data-model.cds",
+      "kind": "service",
+      "@path": "/SalesOrderService",
+      "@requires": "authenticated-user"
+    },
+    "SalesOrderService.SalesOrders": {
+      "kind": "entity",
+      "@restrict": [
+        {
+          "grant": "READ",
+          "to": "SalesOrderViewer"
+        },
+        {
+          "grant": [
+            "READ",
+            "CREATE",
+            "UPDATE",
+            "DELETE"
+          ],
+          "to": "SalesOrderAdmin",
+          "where": "salesOrg=$user.SalesOrgAttribute",
+          "_where": "[{\"ref\":[\"salesOrg\"]},\"=\",{\"ref\":[\"$user\",\"SalesOrgAttribute\"]}]"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "my.salesorder.SalesOrder"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Customer": {
+          "type": "cds.String"
+        },
+        "Amount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "Status": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "SalesOrderService.SalesOrderItems": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "my.salesorder.SalesOrderItem"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "SalesOrderID": {
+          "type": "cds.Integer"
+        },
+        "Product": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Price": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        }
+      }
+    },
+    "SalesOrderService.Customers": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "my.salesorder.Customer"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "Email": {
+          "type": "cds.String"
+        },
+        "Phone": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "SalesOrderService.Addresses": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "my.salesorder.Address"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "CustomerID": {
+          "type": "cds.Integer"
+        },
+        "Street": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "State": {
+          "type": "cds.String"
+        },
+        "ZipCode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.3",
+    "compilerVersion": "6.9.3",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

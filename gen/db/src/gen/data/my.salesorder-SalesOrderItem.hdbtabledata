@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "MY_SALESORDER_SALESORDERITEM",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "my.salesorder-SalesOrderItem.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "SALESORDERID",
+          "PRODUCT",
+          "QUANTITY",
+          "PRICE"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "SALESORDERID": "SalesOrderID",
+        "PRODUCT": "Product",
+        "QUANTITY": "Quantity",
+        "PRICE": "Price"
+      }
+    }
+  ]
+}

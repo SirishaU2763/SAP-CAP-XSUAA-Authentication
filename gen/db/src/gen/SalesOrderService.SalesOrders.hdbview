@@ -1,0 +1,6 @@
+VIEW SalesOrderService_SalesOrders AS SELECT
+  SalesOrder_0.ID,
+  SalesOrder_0.Customer,
+  SalesOrder_0.Amount,
+  SalesOrder_0.Status
+FROM my_salesorder_SalesOrder AS SalesOrder_0

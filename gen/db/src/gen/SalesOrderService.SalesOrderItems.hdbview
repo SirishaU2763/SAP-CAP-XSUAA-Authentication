@@ -1,0 +1,7 @@
+VIEW SalesOrderService_SalesOrderItems AS SELECT
+  SalesOrderItem_0.ID,
+  SalesOrderItem_0.SalesOrderID,
+  SalesOrderItem_0."PRODUCT",
+  SalesOrderItem_0.Quantity,
+  SalesOrderItem_0.Price
+FROM my_salesorder_SalesOrderItem AS SalesOrderItem_0

@@ -1,0 +1,6 @@
+ID,Customer,Amount,Status
+1,John Smith,1500.50,Pending
+2,Alice Johnson,2750.00,Completed
+3,Michael Brown,980.75,Processing
+4,Emma Wilson,4200.00,Completed
+5,David Lee,650.25,Cancelled

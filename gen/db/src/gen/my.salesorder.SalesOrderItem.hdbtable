@@ -1,0 +1,8 @@
+COLUMN TABLE my_salesorder_SalesOrderItem (
+  ID INTEGER NOT NULL,
+  SalesOrderID INTEGER,
+  "PRODUCT" NVARCHAR(5000),
+  Quantity INTEGER,
+  Price DECIMAL(10, 2),
+  PRIMARY KEY(ID)
+)

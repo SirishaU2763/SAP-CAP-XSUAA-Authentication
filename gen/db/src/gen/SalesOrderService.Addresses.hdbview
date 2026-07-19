@@ -1,0 +1,8 @@
+VIEW SalesOrderService_Addresses AS SELECT
+  Address_0.ID,
+  Address_0.CustomerID,
+  Address_0.Street,
+  Address_0.City,
+  Address_0.State,
+  Address_0.ZipCode
+FROM my_salesorder_Address AS Address_0

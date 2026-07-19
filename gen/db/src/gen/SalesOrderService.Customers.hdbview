@@ -1,0 +1,6 @@
+VIEW SalesOrderService_Customers AS SELECT
+  Customer_0.ID,
+  Customer_0.Name,
+  Customer_0.Email,
+  Customer_0.Phone
+FROM my_salesorder_Customer AS Customer_0
